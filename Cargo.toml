@@ -1,0 +1,18 @@
+[package]
+name = "activity-recommender-mcp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.103"
+chrono = { version = "0.4.45", default-features = false, features = ["serde", "clock"] }
+rmcp = { version = "2.2.0", features = ["macros", "schemars", "server", "transport-io"] }
+schemars = { version = "1.2.1", features = ["chrono04"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+tokio = { version = "1.53.0", features = ["rt-multi-thread", "macros", "io-std"] }
+
+[dev-dependencies]
+# The MCP client half is only needed by integration tests, which drive the real
+# server end to end over an in-memory transport.
+rmcp = { version = "2.2.0", features = ["client"] }
