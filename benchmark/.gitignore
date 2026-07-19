@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Benchmark JSON results ARE committed to the repo (results/*.json).
+# Ignore only the transient sweep logs — they can capture raw provider error text.
+results/*.log

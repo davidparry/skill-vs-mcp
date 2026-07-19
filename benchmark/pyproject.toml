@@ -1,0 +1,15 @@
+[project]
+name = "skill-vs-mcp-benchmark"
+version = "0.1.0"
+description = "Lightweight LiteLLM benchmark comparing Skill vs MCP vs prompt-only token economics."
+requires-python = ">=3.10"
+dependencies = [
+    # The [proxy] extra is required: LiteLLM lazily imports its proxy/MCP
+    # handler (fastapi, orjson, ...) whenever a request includes `tools`,
+    # which the `mcp` config always does.
+    "litellm[proxy]>=1.55",
+    "mcp>=1.2",
+]
+
+[tool.setuptools]
+packages = ["bench"]
